@@ -1,0 +1,27 @@
+name: pr-review
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out base repository code
+        uses: actions/checkout@v4
+
+      - name: Review pull request changes
+        uses: ./
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          ai-provider: openai
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          openai-model: gpt-5-mini
+          fail-on: high
+
