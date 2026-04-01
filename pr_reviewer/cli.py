@@ -16,7 +16,10 @@ from .review import build_review_result, review_body, should_fail, summary_comme
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Review changed Dockerfiles and Kubernetes files on a pull request.")
+    parser = argparse.ArgumentParser(
+        prog="pr-reviewer",
+        description="Review changed Dockerfiles and Kubernetes files on a pull request.",
+    )
     parser.add_argument("--event-path", default=os.environ.get("GITHUB_EVENT_PATH"))
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
     parser.add_argument("--provider", choices=("openai", "ollama", "auto", "none"), default="auto")
@@ -87,4 +90,3 @@ def _is_supported_file(pr_file: PullRequestFile) -> bool:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

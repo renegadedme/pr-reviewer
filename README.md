@@ -103,7 +103,7 @@ jobs:
 
 ## Repository workflow
 
-This repo also includes its own demonstration workflow in [.github/workflows/pr-review.yml](/Users/seymour/Documents/Dev/Codex/pr-reviewer/.github/workflows/pr-review.yml), so it works as a standalone example.
+This repo also includes its own demonstration workflow in [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), so it works as a standalone example.
 
 ## Comment strategy
 
@@ -161,4 +161,3 @@ action.yml
 - [OpenAI Responses API](https://platform.openai.com/docs/guides/responses-vs-chat-completions)
 - [GitHub pull request review comments API](https://docs.github.com/en/rest/pulls/comments)
 - [GitHub automatic token authentication](https://docs.github.com/actions/security-guides/automatic-token-authentication)
-
