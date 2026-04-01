@@ -1,13 +1,14 @@
-name: "PR Reviewer"
-description: "Review changed Dockerfiles and Kubernetes manifests on pull requests."
+name: "PR Security Reviewer"
+author: "renegadedme"
+description: "Review changed Dockerfiles and Kubernetes manifests on pull requests and post security findings back to GitHub."
 inputs:
   github-token:
     description: "GitHub token with permission to read pull requests and write comments."
     required: true
   ai-provider:
-    description: "openai, ollama, or none"
+    description: "openai, ollama, auto, or none"
     required: false
-    default: "openai"
+    default: "auto"
   openai-api-key:
     description: "OpenAI API key"
     required: false
@@ -36,7 +37,7 @@ runs:
         python-version: "3.11"
     - name: Install reviewer
       shell: bash
-      run: python -m pip install .[openai]
+      run: python -m pip install -e '.[openai]'
     - name: Run reviewer
       shell: bash
       env:
@@ -49,3 +50,6 @@ runs:
           --ollama-url "${{ inputs.ollama-url }}" \
           --ollama-model "${{ inputs.ollama-model }}" \
           --fail-on "${{ inputs.fail-on }}"
+branding:
+  icon: "shield"
+  color: "red"
