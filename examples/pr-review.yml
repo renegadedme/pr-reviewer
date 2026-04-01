@@ -1,4 +1,4 @@
-name: pr-review
+name: PR security review
 
 on:
   pull_request_target:
@@ -13,15 +13,10 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out base repository code
-        uses: actions/checkout@v4
-
-      - name: Review pull request changes
-        uses: ./
+      - uses: actions/checkout@v4
+      - uses: renegadedme/pr-reviewer@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          ai-provider: openai
+          ai-provider: auto
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          openai-model: gpt-5-mini
           fail-on: high
-

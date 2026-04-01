@@ -1,6 +1,6 @@
-# PR Reviewer
+# PR Security Reviewer
 
-PR Reviewer scans changed Dockerfiles and Kubernetes YAML files on pull requests, explains risky patterns in plain English, and posts review feedback directly on the PR.
+PR Security Reviewer scans changed Dockerfiles and Kubernetes YAML files on pull requests, explains risky patterns in plain English, and posts review feedback directly on the PR.
 
 It is designed to work in a real developer workflow:
 
@@ -75,6 +75,10 @@ python3 -m pr_reviewer \
   --ollama-model llama3.1
 ```
 
+## Marketplace-ready action
+
+This repository is structured to be publishable in GitHub Marketplace. GitHub's action publishing docs require the published repository to stay focused on the action itself and not ship workflow files on the published branch, so the example workflow for consumers lives under `examples/` instead of `.github/workflows/`.
+
 ## Reusable GitHub Action
 
 ```yaml
@@ -94,16 +98,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: renegadedme/pr-reviewer@main
+      - uses: renegadedme/pr-reviewer@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           ai-provider: openai
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
 ```
 
-## Repository workflow
+The same example is included in [`examples/pr-review.yml`](examples/pr-review.yml).
 
-This repo also includes its own demonstration workflow in [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), so it works as a standalone example.
+## Publishing checklist
+
+1. Push the Marketplace-ready branch to `main`.
+2. Create a release such as `v1.0.0`.
+3. Publish the action from the release flow in GitHub.
+4. Accept the GitHub Marketplace Developer Agreement if GitHub prompts for it.
+5. Add Marketplace categories and final listing copy in the GitHub UI.
 
 ## Comment strategy
 
@@ -148,6 +158,7 @@ fixtures/
 samples/
 tests/
 action.yml
+examples/
 ```
 
 ## Notes
@@ -155,6 +166,7 @@ action.yml
 - The workflow intentionally avoids checking out the PR head commit.
 - High-severity findings cause a failing exit code even when comment posting succeeds.
 - AI enrichment is best-effort. Security findings still appear without it.
+- The recommended Marketplace reference is a major tag such as `v1`.
 
 ## References
 
